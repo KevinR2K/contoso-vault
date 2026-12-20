@@ -1,7 +1,7 @@
 def count_letters(message: str) -> int:
     count: int = 0
     for character in message:
-        if "A" <= character <= "Z" or "a" <= character <= "z":
+         if character.isalpha():
             count += 1
     return count
 

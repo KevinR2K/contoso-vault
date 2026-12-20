@@ -2,22 +2,17 @@ ALPHABET_SIZE: int = 26
 
 
 def shift_char(character: str, key: int) -> str:
-    if "A" <= character <= "Z":
+    if not character.isalpha():
+        return character
+
+    if character.isupper():
         start: str = "A"
-        end: str = "Z"
-    elif "a" <= character <= "z":                      
-        start = "a"
-        end = "z"
     else:
-        return character            
+        start = "a" 
 
-    shifted: int = ord(character) + key
-    if shifted > ord(end):         
-        shifted -= ALPHABET_SIZE
-    if shifted < ord(start):                        
-        shifted += ALPHABET_SIZE
-
-    return chr(shifted)
+    position: int = ord(character) - ord(start)
+    shifted_position: int = (position + key) % ALPHABET_SIZE
+    return chr(ord(start) + shifted_position)
 
 def encrypt(message: str, key: int) -> str:
     ciphertext: str = ""
